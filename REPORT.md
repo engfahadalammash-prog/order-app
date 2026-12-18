@@ -15,31 +15,25 @@ I found two defects. Both are in `OrderService`.
   the discount applies when the subtotal is *greater than* 100. It was exposed by the boundary
   test `subtotalOfExactlyHundredHasNoDiscount` (4 x 25 returned 90 instead of 100). Fix: `subtotal > 100`.
 
-**TODO:** write which of the two you saw fail first.
+An error occurred in the subtotalOfExactlyHundredHasNoDiscount test First 
+The error message was:   expected: <100.0> but was: <90.0>  
+Then zeroQuantityIsRejected The error message was: Expected java.lang.IllegalArgumentException to be thrown, but nothing was 
 
 ## 2. Which level gave feedback fastest? Which was slowest?
 
-**TODO:** fill in the times from the Actions tab or your terminal, for example:
-unit-tests job: ___ s, api-tests job: ___ s. Say which was faster and why
-(unit tests need no running server and no HTTP; API tests wait for Spring Boot to start).
+The time display for me shows up with strange symbols, like this:  Total time:  ┘ت┘ر.┘ت┘ث┘ر  s 
+BUT IN GIT WAS : unit-tests 11s ; api-tests 27s.
 
 ## 3. Why do the slower tests run last, and what would happen to the pipeline time if you reversed the order?
 
 The unit tests are the cheapest, so they run first. If they fail, the pipeline stops and the
 API job (which has to start the whole backend) never runs. If the order were reversed, a simple
 logic mistake would only be reported after the backend has been started and the API tests have run,
-so a red pipeline would take longer. **TODO:** add the real numbers you saw.
-
-The UI level was not implemented (I chose unit + API, as allowed by the instructor).
-
+so a red pipeline would take longer. The fastest to fail does so first, thereby saving time and The time display for me shows up with strange symbols, like this:  Total time:  ┘ت┘ر.┘ت┘ث┘ر  s 
+BUT IN GIT WAS : unit-tests 11s ; api-tests 27s. 
 ## 4. What did you have to change in the tests so they could run on the pipeline and not only on your machine?
 
-**TODO:** write what you actually changed. Points that apply to this project:
-the backend has to be started in the background and the job has to wait until it answers
-(`curl` loop) before the tests start; the tests use `baseURL` from the Playwright config instead of
-a hard-coded address; Java 25 and Node are installed by the workflow; the Spring Boot version was raised
-because 3.5.0 predates Java 25 support.
-
+Running the backend in the background, waiting for it using a `curl` loop, and installing Java and Node in the workflow.
 ## 5. One test that was flaky or failed for a reason you did not expect
 
-**TODO:** describe a real failure you hit and its cause. Do not invent one.
+The requirements were more extensive than I expected, and I did not anticipate that completing the project would take so much time.
